@@ -1,17 +1,29 @@
 # Varies one offset of the peg target at a time, out to where the insertion fails.
-# Translations are in meters and rotations in degrees, both in the world frame.
 # The bore axis is along world y, so x and z are the lateral directions.
-defaults:
-  insertion_speed: 0.02
-  repeats: 3
+behavior: connector_mate_trial
+input_mappings:
+  params_file: ${params_file}
+  results_file: ${results_file}
+  bag_path: ${trial_dir}/bag
+
+repeats: 3
+
+params:
+  insertion_speed: 0.02  # m/s
+  translation_xyz: [0.0, 0.0, 0.0]  # m, in the world frame
+  rotation_xyz_deg: [0.0, 0.0, 0.0]  # deg, about the world axes
 
 sweeps:
   - name: baseline
   - name: lateral_x
-    translation_x: [-0.02, -0.015, -0.01, -0.005, 0.005, 0.01, 0.015, 0.02]
+    vary:
+      translation_xyz[0]: [-0.02, -0.015, -0.01, -0.005, 0.005, 0.01, 0.015, 0.02]
   - name: lateral_z
-    translation_z: [-0.02, -0.015, -0.01, -0.005, 0.005, 0.01, 0.015, 0.02]
+    vary:
+      translation_xyz[2]: [-0.02, -0.015, -0.01, -0.005, 0.005, 0.01, 0.015, 0.02]
   - name: tilt_x
-    rotation_x_deg: [-10.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 10.0]
+    vary:
+      rotation_xyz_deg[0]: [-10.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 10.0]
   - name: tilt_z
-    rotation_z_deg: [-10.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 10.0]
+    vary:
+      rotation_xyz_deg[2]: [-10.0, -5.0, -3.0, -1.0, 1.0, 3.0, 5.0, 10.0]

@@ -54,7 +54,7 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 # See urdf/receptacle_macro.xacro: the tag is at z = 12.7 mm, and the bore entry is 109 mm in front of it.
 BORE_ENTRY_Z = 0.0127 + 0.109
 BORE_FLOOR_DEPTH = 0.109
-# This matches the `required_depth` in trees/connector_mate_tests.xml.
+# A trial that gets within this distance of the bore floor counts as reaching it.
 SHORT_OF_FLOOR_TOLERANCE = 0.005
 
 SURFACE = "#fcfcfb"
@@ -108,8 +108,8 @@ def read_trial(trial_dir: Path) -> dict | None:
             continue
         depth = max(depth, BORE_ENTRY_Z - tform.transform.translation.z)
 
-    # Older results only recorded whether the tree completed, in `succeeded`.
-    completed = trial.get("tree_completed", trial["succeeded"])
+    # A trial without results failed before the tree could write them.
+    completed = (trial["results"] or {}).get("tree_completed", False)
     if not completed:
         outcome = "aborted"
     elif depth >= BORE_FLOOR_DEPTH - SHORT_OF_FLOOR_TOLERANCE:
