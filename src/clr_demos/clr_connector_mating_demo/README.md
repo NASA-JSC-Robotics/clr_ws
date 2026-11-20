@@ -14,16 +14,15 @@ Start the simulation.
 ros2 launch clr_connector_mating_demo clr_connector_demo_mujoco.launch.py
 ```
 
-Launch the RoboPlan planning server (planning for `peg_tip`) and the behavior executor:
+Launch the RoboPlan planning server (planning for `peg_tip`), the behavior executor, and RViz.
 
 ```bash
 ros2 launch clr_connector_mating_demo clr_connector_mating_demo.launch.xml
 ```
 
-(Optional) Visualize with RViz using the `clr_roboplan_demos` config, and bring up the PyTrees viewer:
+(Optional) Bring up the PyTrees viewer:
 
 ```bash
-rviz2 -d $(ros2 pkg prefix --share clr_roboplan_demos)/config/clr_roboplan_config.rviz
 py-trees-tree-viewer
 ```
 

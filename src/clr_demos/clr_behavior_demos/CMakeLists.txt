@@ -11,9 +11,4 @@ install(DIRECTORY config launch trees
   DESTINATION share/${PROJECT_NAME}
 )
 
-install(PROGRAMS
-  scripts/roboplan_planning_server.py
-  DESTINATION lib/${PROJECT_NAME}
-)
-
 ament_package()

@@ -40,12 +40,12 @@ Or to switch back (for IK streaming):
 ros2 control switch_controllers --deactivate clr_joint_trajectory_controller --activate joint_trajectory_controller lift_position_trajectory_controller rail_position_trajectory_controller
 ```
 
-3. Launch one of the RoboPlan demo nodes, which also starts up an RViz window with an interactive marker.
+3. Launch the RoboPlan planning server or the streaming demo, which also start up an RViz window with an interactive marker.
 
 ```bash
-# Launches a sample set, plan, preview, move demo using all of CLR.
+# Launches the planning server, with a set, plan, preview, move workflow using all of CLR.
 # Requires the clr_joint_trajectory_controller to be active.
-ros2 launch clr_roboplan_demos clr_example_planning.launch.yaml
+ros2 launch clr_roboplan_demos clr_planning_server.launch.xml
 
 # Launches a sample Cartesian IK streaming demo with ChonkUR.
 # Requires the joint_trajectory_controller to be active.

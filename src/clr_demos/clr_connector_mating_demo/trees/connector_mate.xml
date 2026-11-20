@@ -63,6 +63,7 @@
 
       <SubTree ID="MoveToJointState"
         name="MoveToViewAprilTag"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         joint_names="vention_rail_base_to_carriage, ewellix_lift_lower_to_higher, shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint"
         joint_positions="1.89, 0.00, 3.037, -2.356, -1.920, -0.384, -1.606, -1.484"
@@ -95,6 +96,7 @@
            peg tip as the planning tip link. -->
       <SubTree ID="MoveToPose"
         name="MoveToStandoff"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         target_pose="{standoff_pose}"
         velocity_scaling="1.0"

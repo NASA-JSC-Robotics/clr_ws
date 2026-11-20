@@ -15,11 +15,12 @@
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>admittance_controller</exec_depend>
-  <exec_depend>clr_behavior_demos</exec_depend>
+  <exec_depend>clr_roboplan_demos</exec_depend>
   <exec_depend>clr_mujoco_config</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>imetro_behavior</exec_depend>
   <exec_depend>imetro_behavior_testing</exec_depend>
+  <exec_depend>imetro_roboplan_behaviors</exec_depend>
   <exec_depend>mujoco_ros2_control_plugins</exec_depend>
   <exec_depend>py_trees_ros</exec_depend>
   <exec_depend>python3-numpy</exec_depend>

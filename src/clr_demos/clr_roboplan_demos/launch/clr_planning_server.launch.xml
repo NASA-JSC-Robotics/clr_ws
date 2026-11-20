@@ -1,0 +1,20 @@
+<launch>
+  <!-- The RoboPlan planning server, configured for the CLR cell, and optionally RViz. -->
+  <arg name="robot" default="clr" description="Robot configuration, either 'clr' or 'chonkur', from config/(robot)_planning_server.yaml." />
+  <arg name="use_sim_time" default="true" description="Whether or not to use the simulated clock." />
+  <arg name="tip_link" default="grasp_frame" description="Tip link the planning server plans for." />
+  <arg name="cartesian_speed_mode" default="time_optimal" description="Either 'time_optimal' or 'bounded', which caps the tool speed of Cartesian motions." />
+  <arg name="rviz" default="true" description="Whether to start RViz, with the interactive marker and planned trajectories." />
+
+  <!-- The node is not renamed here since the process spawns several helper nodes; a launch-level name would collide them all. -->
+  <node pkg="imetro_roboplan" exec="roboplan_planning_server.py" output="screen">
+    <param from="$(find-pkg-share clr_roboplan_demos)/config/$(var robot)_planning_server.yaml" allow_substs="true" />
+    <param name="tip_link" value="$(var tip_link)" />
+    <param name="cartesian_speed_mode" value="$(var cartesian_speed_mode)" />
+    <param name="use_sim_time" value="$(var use_sim_time)" />
+  </node>
+
+  <node if="$(var rviz)" pkg="rviz2" exec="rviz2" name="rviz2" args="-d $(find-pkg-share clr_roboplan_demos)/config/clr_roboplan_config.rviz">
+    <param name="use_sim_time" value="$(var use_sim_time)" />
+  </node>
+</launch>

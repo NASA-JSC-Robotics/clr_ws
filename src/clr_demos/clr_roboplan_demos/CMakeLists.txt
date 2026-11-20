@@ -20,7 +20,6 @@ install(DIRECTORY config launch
 
 install(PROGRAMS
         scripts/chonkur_oink_streaming_node.py
-        scripts/plan_and_execute_node.py
         scripts/viser_ik_rrt.py
         DESTINATION lib/${PROJECT_NAME}
 )
