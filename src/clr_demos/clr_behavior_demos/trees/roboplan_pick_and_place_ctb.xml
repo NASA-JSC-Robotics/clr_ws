@@ -39,6 +39,7 @@
       />
       <SubTree ID="MoveToJointState"
         name="MoveToDemoHome"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         joint_names="{clr_ctb_demo_perception_joint_names}"
         joint_positions="{clr_ctb_demo_perception_joint_positions}"
@@ -71,6 +72,7 @@
       />
       <SubTree ID="MoveToPose"
         name="MoveToApproach"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_pose="{ctb_approach_pose}"
         velocity_scaling="1.0"
@@ -84,6 +86,7 @@
       />
       <SubTree ID="MoveToPoseCartesian"
         name="DescendToGrasp"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_poses="{ctb_grasp_pose}"
       />
@@ -97,6 +100,7 @@
       />
       <SubTree ID="MoveToPoseCartesian"
         name="LiftBag"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_poses="{ctb_lift_pose}"
       />
@@ -120,6 +124,7 @@
       />
       <SubTree ID="MoveToPoseCartesian"
         name="TuckIn"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_poses="{tuck_pose}"
       />
@@ -127,6 +132,7 @@
       <!-- Raise the lift to clear bench height -->
       <SubTree ID="MoveToJointState"
         name="RaiseLift"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="lift"
         joint_names="ewellix_lift_lower_to_higher"
         joint_positions="0.6"
@@ -137,6 +143,7 @@
       <!-- Traverse rail toward bench -->
       <SubTree ID="MoveToJointState"
         name="TraverseLeft1"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="rail"
         joint_names="vention_rail_base_to_carriage"
         joint_positions="0.0"
@@ -163,6 +170,7 @@
       <!-- Attempt to RRT to above the bench -->
       <SubTree ID="MoveToPose"
         name="MoveAboveBench"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_pose="{above_bench_pose}"
         velocity_scaling="1.0"
@@ -173,6 +181,7 @@
       <!-- Lower lift to bring CTB down to bench height -->
       <SubTree ID="MoveToJointState"
         name="LowerLift"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="lift"
         joint_names="ewellix_lift_lower_to_higher"
         joint_positions="0.0"
@@ -198,6 +207,7 @@
       />
       <SubTree ID="MoveToPoseCartesian"
         name="LowerIntoBench"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_poses="{drop_pose}"
       />
@@ -212,6 +222,7 @@
       />
       <SubTree ID="MoveToPoseCartesian"
         name="BackOff"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="chonkur_grasp"
         target_poses="{backed_off_pose}"
       />

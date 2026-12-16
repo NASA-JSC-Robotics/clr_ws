@@ -15,11 +15,13 @@ imports:
   - imetro_behavior.joint_behaviors
   - imetro_behavior.ros_behaviors
   - clr_behavior_demos.clr_behaviors
-  - clr_behavior_demos.roboplan_behaviors
+  - imetro_roboplan_behaviors.planning_behaviors
 
 # Paths for which to search for behavior tree XML files.
 tree_search_paths:
   - package: imetro_behavior
+    path: trees
+  - package: imetro_roboplan_behaviors
     path: trees
   - package: clr_behavior_demos
     path: trees

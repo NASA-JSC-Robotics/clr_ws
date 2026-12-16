@@ -34,7 +34,7 @@ ros2 action send_goal /execute_behavior imetro_behavior_msgs/action/ExecuteBehav
 
 ## RoboPlan Demos (Experimental)
 
-These demos rely on a RoboPlan planning server (`scripts/roboplan_planning_server.py`).
+These demos rely on the RoboPlan planning server and behaviors in `imetro_roboplan`, with the CLR configuration in `clr_roboplan_demos/launch/clr_planning_server.launch.xml`.
 The server loads its planning scene from the robot description topic and syncs with the `/joint_states` topic.
 It offers services that return `trajectory_msgs/JointTrajectory` messages, which are executed directly on the ROS 2 controllers:
 

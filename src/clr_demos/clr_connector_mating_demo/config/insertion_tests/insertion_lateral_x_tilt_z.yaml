@@ -1,0 +1,17 @@
+# Runs every combination of an x offset and a tilt about z, which both act in the same plane.
+behavior: connector_mate_trial
+input_mappings:
+  params_file: ${params_file}
+  results_file: ${results_file}
+  bag_path: ${trial_dir}/bag
+
+params:
+  insertion_speed: 0.02  # m/s
+  translation_xyz: [0.0, 0.0, 0.0]  # m, in the world frame
+  rotation_xyz_deg: [0.0, 0.0, 0.0]  # deg, about the world axes
+
+sweeps:
+  - name: grid
+    vary:
+      translation_xyz[0]: [-0.02, -0.015, -0.01, -0.005, 0.0, 0.005, 0.01, 0.015, 0.02]
+      rotation_xyz_deg[2]: [-5.0, -3.0, 0.0, 3.0, 5.0]

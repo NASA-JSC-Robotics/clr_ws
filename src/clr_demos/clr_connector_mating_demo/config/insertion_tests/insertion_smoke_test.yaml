@@ -1,0 +1,17 @@
+# Two quick trials to check that the insertion test setup works.
+behavior: connector_mate_trial
+input_mappings:
+  params_file: ${params_file}
+  results_file: ${results_file}
+  bag_path: ${trial_dir}/bag
+
+params:
+  insertion_speed: 0.02  # m/s
+  translation_xyz: [0.0, 0.0, 0.0]  # m, in the world frame
+  rotation_xyz_deg: [0.0, 0.0, 0.0]  # deg, about the world axes
+
+sweeps:
+  - name: baseline
+  - name: translation
+    vary:
+      translation_xyz[2]: [0.002]

@@ -2,21 +2,31 @@
   <!-- Launch arguments -->
   <arg name="use_sim_time" default="true" description="Whether or not to use the simulated clock." />
   <arg name="tip_link" default="peg_tip" description="Tip link the RoboPlan planning server plans for." />
+  <arg name="launch_rviz" default="true" description="Whether to start RViz with the clr_roboplan_demos config." />
+  <arg name="record_rosbags" default="false" description="Whether to start a dormant rosbag recorder, needed by the connector_mate_trial tree." />
 
-  <!-- The RoboPlan planning server, planning for the peg tip. Note that the node is not renamed
-       here since the process spawns several helper nodes; a launch-level name would collide them all. -->
-  <node pkg="clr_behavior_demos" exec="roboplan_planning_server.py" output="screen">
-    <param name="robot" value="clr" />
-    <param name="tip_link" value="$(var tip_link)" />
-    <!-- The insertion and retract are straight-line Cartesian moves of the arm-only group at a capped speed. -->
-    <param name="cartesian_speed_mode" value="bounded" />
-    <param name="use_sim_time" value="$(var use_sim_time)" />
-  </node>
+  <!-- The RoboPlan planning server, planning for the peg tip. -->
+  <!-- The insertion and retract are straight-line Cartesian moves of the arm-only group at a capped speed. -->
+  <include file="$(find-pkg-share clr_roboplan_demos)/launch/clr_planning_server.launch.xml">
+    <arg name="robot" value="clr" />
+    <arg name="tip_link" value="$(var tip_link)" />
+    <arg name="cartesian_speed_mode" value="bounded" />
+    <arg name="use_sim_time" value="$(var use_sim_time)" />
+    <arg name="rviz" value="$(var launch_rviz)" />
+  </include>
 
-  <!-- The main behavior tree executor -->
+  <!-- The main behavior tree executor. -->
   <node pkg="imetro_behavior" exec="run_behavior.py" name="behavior_node" output="screen">
     <param name="behavior_config" value="$(find-pkg-share clr_connector_mating_demo)/config/clr_connector_mating_config.yaml" />
     <param name="use_sim_time" value="$(var use_sim_time)" />
   </node>
+
+  <!-- The connector_mate_trial tree starts a new bag for each trial using this recorder's services.
+       The recorder also opens a bag of its own on startup, which stays empty, so it goes in a temporary location. -->
+  <executable
+    if="$(var record_rosbags)"
+    cmd="ros2 bag record --start-paused --disable-keyboard-controls --node-name rosbag2_recorder --storage mcap --use-sim-time --output $(command 'mktemp -u -t rosbag2_recorder_XXXXXX') --topics /force_torque_sensor_broadcaster/wrench /joint_states /tf /tf_static /admittance_controller/status"
+    output="screen"
+  />
 
 </launch>

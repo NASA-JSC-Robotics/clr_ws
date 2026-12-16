@@ -1,0 +1,11 @@
+# RoboPlan planning server parameters for the full CLR (rail, lift, and UR arm).
+/**:
+  ros__parameters:
+    srdf_file: $(find-pkg-share clr_moveit_config)/srdf/clr_and_sim_mockups.srdf.xacro
+    urdf_file: $(find-pkg-share clr_mujoco_config)/urdf/clr_mujoco_xacro.urdf
+    joint_limits_file: $(find-pkg-share clr_roboplan_demos)/config/clr_roboplan_config.yaml
+    planning_groups: [clr, ur_manipulator, chonkur_grasp, rail, lift]
+    default_group: clr
+    base_link: vention_rail_base_link
+    tip_link: grasp_frame
+    controller_action: /clr_joint_trajectory_controller/follow_joint_trajectory

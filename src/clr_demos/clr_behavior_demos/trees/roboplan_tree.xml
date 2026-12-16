@@ -34,6 +34,7 @@
       />
       <SubTree ID="MoveToPose"
         name="MoveToTargetPose"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         target_pose="{target_pose}"
         velocity_scaling="1.0"
@@ -47,11 +48,13 @@
       />
       <SubTree ID="MoveToPoseCartesian"
         name="CartesianMoveToOffsetPose"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         target_poses="{offset_pose}"
       />
       <SubTree ID="MoveToPoseCartesian"
         name="CartesianMoveBack"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         target_poses="{target_pose}"
       />

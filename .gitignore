@@ -5,7 +5,9 @@
 build/*
 install/*
 log/*
+test_results/*
 .ccache/*
+*.pyc
 
 # bash history
 .bash/*
@@ -17,4 +19,5 @@ log/*
 .pixi/*
 !.pixi/config.toml
 
-*.pyc
+# LLM content
+.claude/

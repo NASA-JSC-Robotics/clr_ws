@@ -17,6 +17,10 @@
   <depend>roboplan_toppra</depend>
   <depend>xacro</depend>
 
+  <exec_depend>imetro_roboplan</exec_depend>
+  <exec_depend>roboplan_ros_cpp</exec_depend>
+  <exec_depend>roboplan_ros_visualization</exec_depend>
+
   <export>
     <build_type>ament_cmake</build_type>
   </export>

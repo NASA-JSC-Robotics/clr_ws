@@ -45,6 +45,7 @@
       />
       <SubTree ID="MoveToJointState"
         name="MoveToDemoHome"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         joint_names="{clr_demo_home_joint_names}"
         joint_positions="{clr_demo_home_joint_positions}"
@@ -62,6 +63,7 @@
       />
       <SubTree ID="MoveToJointState"
         name="MoveToNearBench"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         joint_names="{clr_near_bench_joint_names}"
         joint_positions="{clr_near_bench_joint_positions}"
@@ -79,6 +81,7 @@
       />
       <SubTree ID="MoveToJointState"
         name="MoveToApproachBenchSeat"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         joint_names="{clr_approach_bench_seat_joint_names}"
         joint_positions="{clr_approach_bench_seat_joint_positions}"
@@ -103,6 +106,7 @@
       <!-- Home the arm again -->
       <SubTree ID="MoveToJointState"
         name="MoveToDemoHomeFinish"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="clr"
         joint_names="{clr_demo_home_joint_names}"
         joint_positions="{clr_demo_home_joint_positions}"
@@ -138,6 +142,7 @@
 
       <SubTree ID="MoveToPoseCartesian"
         name="ExecuteArc"
+        controller_action="/clr_joint_trajectory_controller/follow_joint_trajectory"
         group_name="ur_manipulator"
         target_poses="{arc_waypoints}"
       />
