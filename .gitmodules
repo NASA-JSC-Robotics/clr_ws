@@ -44,6 +44,3 @@
 [submodule "src/external/imetro_roboplan"]
 	path = src/external/imetro_roboplan
 	url = https://github.com/NASA-JSC-Robotics/imetro_roboplan.git
-[submodule "src/external/roboplan"]
-	path = src/external/roboplan
-	url = https://github.com/open-planning/roboplan.git
